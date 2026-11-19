@@ -1,7 +1,4 @@
--- =====================================================
--- schema.sql - Sistema de Adoção de Animais de Estimação
--- Execute no banco do Aiven (DBeaver / MySQL Workbench)
--- =====================================================
+
 
 -- Usuários da área restrita (login será implementado na Entrega 3)
 CREATE TABLE IF NOT EXISTS usuarios (

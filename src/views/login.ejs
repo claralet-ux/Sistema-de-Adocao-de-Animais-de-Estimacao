@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Adote um Amigo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            padding: 30px;
+        }
+
+        .formulario {
+            background: white;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #198754;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            background: #198754;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .erro {
+            color: #b00020;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="formulario">
+        <h1>Entrar</h1>
+
+        <% if (erro) { %>
+            <p class="erro"><%= erro %></p>
+        <% } %>
+
+        <form action="/login" method="POST">
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+        <p>Não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+        <p><a href="/">Voltar para os animais</a></p>
+    </div>
+
+</body>
+</html>

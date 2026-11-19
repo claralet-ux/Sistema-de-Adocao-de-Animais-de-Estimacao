@@ -1,8 +1,3 @@
--- =====================================================
--- seeds.sql - dados de teste
--- (usuários serão criados pelo formulário de registro na Entrega 3,
---  para que a senha já seja salva com bcrypt)
--- =====================================================
 
 INSERT INTO animais (nome, especie, raca, sexo, porte, idade_meses, descricao) VALUES
 ('Thor',    'cachorro', 'SRD',          'M', 'grande',  24, 'Muito brincalhão e carinhoso. Adora passear e se dá bem com crianças.'),

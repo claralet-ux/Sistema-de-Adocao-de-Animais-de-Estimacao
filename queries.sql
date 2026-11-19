@@ -1,6 +1,4 @@
--- =====================================================
--- queries.sql - consultas usadas pelas páginas públicas
--- =====================================================
+
 
 -- Home: animais disponíveis (mais recentes primeiro)
 SELECT * FROM animais WHERE status = 'disponivel' ORDER BY cadastrado_em DESC;

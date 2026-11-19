@@ -8,7 +8,7 @@
             <img src="<%= animal.foto_url %>" class="img-fluid rounded" alt="Foto de <%= animal.nome %>">
         <% } else { %>
             <div class="foto-placeholder foto-grande rounded">
-                <%= animal.especie === 'cachorro' ? '🐶' : animal.especie === 'gato' ? '🐱' : '🐾' %>
+                <%= animal.especie === 'cachorro' ? '' : animal.especie === 'gato' ? '' : '' %>
             </div>
         <% } %>
     </div>
