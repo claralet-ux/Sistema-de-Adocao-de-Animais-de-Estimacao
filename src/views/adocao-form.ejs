@@ -1,0 +1,58 @@
+
+<%- include('partials/header') %>
+
+<div class="container py-4">
+
+    <h1 class="mb-4">Solicitar adoção</h1>
+
+    <a href="/animais/<%= animal.id %>"
+       class="btn btn-secondary mb-4">
+        Voltar
+    </a>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h3>Adotar <%= animal.nome %></h3>
+
+            <p class="text-muted">
+                Preencha o formulário para demonstrar
+                seu interesse na adoção.
+            </p>
+
+            <% if (erro) { %>
+                <div class="alert alert-danger">
+                    <%= erro %>
+                </div>
+            <% } %>
+
+            <form action="/animais/<%= animal.id %>/adotar"
+                  method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Por que você deseja adotar este animal?
+                    </label>
+
+                    <textarea
+                        name="mensagem"
+                        class="form-control"
+                        rows="5"
+                        minlength="10"
+                        maxlength="2000"
+                        required
+                        placeholder="Conte um pouco sobre seu interesse na adoção..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Enviar solicitação
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

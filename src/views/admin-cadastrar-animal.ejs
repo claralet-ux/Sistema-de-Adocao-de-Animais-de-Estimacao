@@ -1,0 +1,84 @@
+
+<%- include('partials/header') %>
+
+<div class="container">
+    <h1 class="mb-4">Cadastrar Animal</h1>
+
+    <a href="/admin/animais" class="btn btn-secondary mb-4">
+        Voltar
+    </a>
+
+    <% if (erro) { %>
+        <div class="alert alert-danger">
+            <%= erro %>
+        </div>
+    <% } %>
+
+    <form action="/admin/animais/novo" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" name="nome"
+                   class="form-control" maxlength="80" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Espécie</label>
+            <select name="especie" class="form-select" required>
+                <option value="">Selecione</option>
+                <option value="cachorro">Cachorro</option>
+                <option value="gato">Gato</option>
+                <option value="outro">Outro</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Raça</label>
+            <input type="text" name="raca"
+                   class="form-control" maxlength="80" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sexo</label>
+            <select name="sexo" class="form-select" required>
+                <option value="">Selecione</option>
+                <option value="M">Macho</option>
+                <option value="F">Fêmea</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Porte</label>
+            <select name="porte" class="form-select" required>
+                <option value="">Selecione</option>
+                <option value="pequeno">Pequeno</option>
+                <option value="medio">Médio</option>
+                <option value="grande">Grande</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Idade em meses</label>
+            <input type="number" name="idade_meses"
+                   class="form-control" min="0" max="600" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea name="descricao"
+                      class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">URL da foto (opcional)</label>
+            <input type="url" name="foto_url"
+                   class="form-control" maxlength="255">
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Cadastrar Animal
+        </button>
+    </form>
+</div>
+
+<%- include('partials/footer') %>

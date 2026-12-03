@@ -36,4 +36,28 @@
     </div>
 </div>
 
+<% if (animal.status === 'disponivel') { %>
+
+    <div class="mt-4">
+
+        <% if (usuario) { %>
+
+            <a href="/animais/<%= animal.id %>/adotar"
+               class="btn btn-success">
+                Solicitar adoção
+            </a>
+
+        <% } else { %>
+
+            <a href="/login" class="btn btn-success">
+                Entre para solicitar adoção
+            </a>
+
+        <% } %>
+
+    </div>
+
+<% } %>
+
+
 <%- include('partials/footer') %>

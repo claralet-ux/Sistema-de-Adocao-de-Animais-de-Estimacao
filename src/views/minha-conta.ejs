@@ -1,0 +1,100 @@
+
+<%- include('partials/header') %>
+
+<h1 class="mb-4">Minha conta</h1>
+
+<p>Olá, <%= usuario.nome %>!</p>
+
+<h3 class="mb-3">Minhas solicitações de adoção</h3>
+
+<% if (pedidos.length === 0) { %>
+
+    <div class="alert alert-info">
+        Você ainda não possui solicitações de adoção.
+    </div>
+
+    <a href="/" class="btn btn-success">
+        Conhecer animais
+    </a>
+
+<% } else { %>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead class="table-success">
+                <tr>
+                    <th>Animal</th>
+                    <th>Mensagem</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% pedidos.forEach(pedido => { %>
+
+                    <tr>
+                        <td><%= pedido.animal_nome %></td>
+                        <td><%= pedido.mensagem %></td>
+
+                        <td>
+                            <% if (pedido.status === 'pendente') { %>
+
+                                <span class="badge bg-warning text-dark">
+                                    Pendente
+                                </span>
+
+                            <% } else if (pedido.status === 'aprovado') { %>
+
+                                <span class="badge bg-success">
+                                    Aprovado
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="badge bg-danger">
+                                    Rejeitado
+                                </span>
+
+                            <% } %>
+                        </td>
+
+                        <td>
+                            <% if (pedido.status === 'pendente') { %>
+
+                                <form
+                                    action="/solicitacoes/<%= pedido.id %>/cancelar"
+                                    method="POST"
+                                    onsubmit="return confirm('Deseja cancelar esta solicitação?');">
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm">
+                                        Cancelar
+                                    </button>
+
+                                </form>
+
+                            <% } else { %>
+
+                                <span class="text-muted">
+                                    Finalizada
+                                </span>
+
+                            <% } %>
+                        </td>
+                    </tr>
+
+                <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+<% } %>
+
+<%- include('partials/footer') %>

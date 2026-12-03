@@ -1,0 +1,103 @@
+
+<%- include('partials/header') %>
+
+<h1 class="mb-4">Editar Animal</h1>
+
+<a href="/admin/animais" class="btn btn-secondary mb-4">
+    Voltar
+</a>
+
+<% if (erro) { %>
+    <div class="alert alert-danger"><%= erro %></div>
+<% } %>
+
+<form action="/admin/animais/<%= animal.id %>/editar" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input type="text" name="nome" class="form-control"
+               maxlength="80" value="<%= animal.nome %>" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Espécie</label>
+        <select name="especie" class="form-select" required>
+            <% ['cachorro', 'gato', 'outro'].forEach(opcao => { %>
+                <option value="<%= opcao %>"
+                    <%= animal.especie === opcao ? 'selected' : '' %>>
+                    <%= opcao %>
+                </option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Raça</label>
+        <input type="text" name="raca" class="form-control"
+               maxlength="80" value="<%= animal.raca %>" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Sexo</label>
+        <select name="sexo" class="form-select" required>
+            <option value="M" <%= animal.sexo === 'M' ? 'selected' : '' %>>
+                Macho
+            </option>
+            <option value="F" <%= animal.sexo === 'F' ? 'selected' : '' %>>
+                Fêmea
+            </option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Porte</label>
+        <select name="porte" class="form-select" required>
+            <% ['pequeno', 'medio', 'grande'].forEach(opcao => { %>
+                <option value="<%= opcao %>"
+                    <%= animal.porte === opcao ? 'selected' : '' %>>
+                    <%= opcao %>
+                </option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Idade em meses</label>
+        <input type="number" name="idade_meses" class="form-control"
+               min="0" max="600"
+               value="<%= animal.idade_meses %>" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <textarea name="descricao" class="form-control"
+                  rows="4" required><%= animal.descricao %></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">URL da foto</label>
+        <input type="url" name="foto_url" class="form-control"
+               maxlength="255"
+               value="<%= animal.foto_url || '' %>">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select" required>
+            <option value="disponivel"
+                <%= animal.status === 'disponivel' ? 'selected' : '' %>>
+                Disponível
+            </option>
+            <option value="adotado"
+                <%= animal.status === 'adotado' ? 'selected' : '' %>>
+                Adotado
+            </option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Salvar Alterações
+    </button>
+</form>
+
+<%- include('partials/footer') %>
